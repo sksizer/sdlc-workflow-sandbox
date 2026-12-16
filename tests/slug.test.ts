@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { isSlug, slugify } from '../src/slug.ts'
+import { isSlug, slugify, unslugify } from '../src/slug.ts'
 
 test('a title becomes lower case with dashes', () => {
   expect(slugify('Hello World')).toBe('hello-world')
@@ -135,4 +135,36 @@ test('two dashes in a row are not a slug', () => {
 
 test('a trailing newline is not a slug', () => {
   expect(isSlug('hello\n')).toBe(false)
+})
+
+test('a slug becomes words with spaces', () => {
+  expect(unslugify('hello-world')).toBe('hello world')
+})
+
+test('an empty slug gives an empty string', () => {
+  expect(unslugify('')).toBe('')
+})
+
+test('a text with no dash is unchanged', () => {
+  expect(unslugify('hello')).toBe('hello')
+})
+
+test('every dash is replaced, not only the first', () => {
+  expect(unslugify('a-b-c')).toBe('a b c')
+})
+
+test('capitals are kept as given', () => {
+  expect(unslugify('Hello-World')).toBe('Hello World')
+})
+
+test('no capital is added to a lower-case slug', () => {
+  expect(unslugify('hello-world')).not.toMatch(/[A-Z]/)
+})
+
+test('repeated dashes give one space each', () => {
+  expect(unslugify('a--b')).toBe('a  b')
+})
+
+test('dashes at either end become spaces and are not trimmed', () => {
+  expect(unslugify('-a-')).toBe(' a ')
 })

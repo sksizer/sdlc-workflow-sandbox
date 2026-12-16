@@ -30,3 +30,15 @@ const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export function isSlug(text: string): boolean {
   return typeof text === 'string' && SLUG_PATTERN.test(text)
 }
+
+/**
+ * A slug as a title: a space in place of each dash.
+ *
+ * Nothing else changes. Case is kept as given, nothing is trimmed, and two
+ * dashes in a row give two spaces. The input is not checked, so a text that
+ * is not a slug passes through with only its dashes replaced and nothing
+ * throws.
+ */
+export function unslugify(slug: string): string {
+  return slug.replaceAll('-', ' ')
+}
