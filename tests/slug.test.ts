@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { slugify } from '../src/slug.ts'
+import { isSlug, slugify } from '../src/slug.ts'
 
 test('a title becomes lower case with dashes', () => {
   expect(slugify('Hello World')).toBe('hello-world')
@@ -67,4 +67,72 @@ test('the error for a fractional limit names the value', () => {
 
 test('the error for a NaN limit names the value', () => {
   expect(() => slugify('Hello World', NaN)).toThrow(/NaN/)
+})
+
+test('a single lower-case word is a slug', () => {
+  expect(isSlug('hello')).toBe(true)
+})
+
+test('two words joined by a dash are a slug', () => {
+  expect(isSlug('hello-world')).toBe(true)
+})
+
+test('words mixing letters and digits are a slug', () => {
+  expect(isSlug('v2-notes')).toBe(true)
+})
+
+test('a single letter is a slug', () => {
+  expect(isSlug('a')).toBe(true)
+})
+
+test('a single digit is a slug', () => {
+  expect(isSlug('7')).toBe(true)
+})
+
+test('all-digit words are a slug', () => {
+  expect(isSlug('123-456')).toBe(true)
+})
+
+test('an empty string is not a slug', () => {
+  expect(isSlug('')).toBe(false)
+})
+
+test('a capital letter is not a slug', () => {
+  expect(isSlug('Hello')).toBe(false)
+})
+
+test('a space is not a slug', () => {
+  expect(isSlug('hello world')).toBe(false)
+})
+
+test('an underscore is not a slug', () => {
+  expect(isSlug('hello_world')).toBe(false)
+})
+
+test('a dot is not a slug', () => {
+  expect(isSlug('hello.world')).toBe(false)
+})
+
+test('a non-ASCII letter is not a slug', () => {
+  expect(isSlug('héllo')).toBe(false)
+})
+
+test('a dash at the start is not a slug', () => {
+  expect(isSlug('-hello')).toBe(false)
+})
+
+test('a dash at the end is not a slug', () => {
+  expect(isSlug('hello-')).toBe(false)
+})
+
+test('a lone dash is not a slug', () => {
+  expect(isSlug('-')).toBe(false)
+})
+
+test('two dashes in a row are not a slug', () => {
+  expect(isSlug('hello--world')).toBe(false)
+})
+
+test('a trailing newline is not a slug', () => {
+  expect(isSlug('hello\n')).toBe(false)
 })
