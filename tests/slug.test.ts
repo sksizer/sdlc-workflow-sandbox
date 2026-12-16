@@ -68,3 +68,7 @@ test('the error for a fractional limit names the value', () => {
 test('the error for a NaN limit names the value', () => {
   expect(() => slugify('Hello World', NaN)).toThrow(/NaN/)
 })
+
+test('a tab between words becomes a dash', () => {
+  expect(slugify('Hello\tWorld')).toBe('hello-world')
+})
