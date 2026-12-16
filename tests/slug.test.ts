@@ -8,3 +8,7 @@ test('a title becomes lower case with dashes', () => {
 test('a single word is only lowered', () => {
   expect(slugify('Hello')).toBe('hello')
 })
+
+test('a run of spaces becomes one dash', () => {
+  expect(slugify('a  b')).toBe('a-b')
+})
