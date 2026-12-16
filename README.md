@@ -12,3 +12,4 @@ a pull request, merge and release here. Nothing here is kept.
 | `.github/workflows/check.yml` | Type check and tests on every pull request |
 
 Run the checks with `bun install`, then `bun run typecheck` and `bun test`.
+A line added by a test of the open-pr workflow.
