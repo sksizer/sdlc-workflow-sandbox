@@ -15,3 +15,18 @@ export function slugify(title: string, max?: number): string {
   }
   return slug.slice(0, max).replace(/-+$/, '')
 }
+
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+/**
+ * Whether the text is a slug: one or more words of ASCII lower-case letters
+ * and digits, joined by single dashes.
+ *
+ * The text is checked as given. Nothing is trimmed or lowered first, so a
+ * capital letter, a space, a dash at either end, two dashes in a row, or a
+ * trailing newline all give `false`. Anything that is not a string at runtime
+ * gives `false` as well.
+ */
+export function isSlug(text: string): boolean {
+  return typeof text === 'string' && SLUG_PATTERN.test(text)
+}
