@@ -32,3 +32,39 @@ test('a cut that lands on a dash strips it', () => {
 test('all trailing dashes are stripped after the cut', () => {
   expect(slugify('Hello  World', 7)).toBe('hello')
 })
+
+test('a limit of 1 keeps the first character', () => {
+  expect(slugify('Hello World', 1)).toBe('h')
+})
+
+test('a whole number limit of 1 or more changes nothing', () => {
+  expect(slugify('Hello World', 5)).toBe('hello')
+})
+
+test('a limit of 0 is refused with a RangeError', () => {
+  expect(() => slugify('Hello World', 0)).toThrow(RangeError)
+})
+
+test('a negative limit is refused with a RangeError', () => {
+  expect(() => slugify('Hello World', -2)).toThrow(RangeError)
+})
+
+test('a fractional limit is refused with a RangeError', () => {
+  expect(() => slugify('Hello World', 2.5)).toThrow(RangeError)
+})
+
+test('a NaN limit is refused with a RangeError', () => {
+  expect(() => slugify('Hello World', NaN)).toThrow(RangeError)
+})
+
+test('the error for a negative limit names the value', () => {
+  expect(() => slugify('Hello World', -2)).toThrow(/-2/)
+})
+
+test('the error for a fractional limit names the value', () => {
+  expect(() => slugify('Hello World', 2.5)).toThrow(/2\.5/)
+})
+
+test('the error for a NaN limit names the value', () => {
+  expect(() => slugify('Hello World', NaN)).toThrow(/NaN/)
+})
