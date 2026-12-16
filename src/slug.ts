@@ -1,5 +1,5 @@
 /**
- * A title as a slug: lower case, with a dash in place of each space.
+ * A title as a slug: lower case, with a dash in place of each run of spaces.
  *
  * With `max`, the finished slug is cut to at most `max` characters. The cut is
  * hard, so it can land in the middle of a word. Any dashes left at the end
@@ -7,7 +7,7 @@
  * `max`, nothing is cut.
  */
 export function slugify(title: string, max?: number): string {
-  const slug = title.toLowerCase().replaceAll(' ', '-')
+  const slug = title.toLowerCase().replace(/ +/g, '-')
   if (max === undefined) return slug
   return slug.slice(0, max).replace(/-+$/, '')
 }

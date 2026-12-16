@@ -30,5 +30,9 @@ test('a cut that lands on a dash strips it', () => {
 })
 
 test('all trailing dashes are stripped after the cut', () => {
-  expect(slugify('Hello  World', 7)).toBe('hello')
+  expect(slugify('Hello - World', 8)).toBe('hello')
+})
+
+test('a run of spaces becomes one dash', () => {
+  expect(slugify('Hello  World')).toBe('hello-world')
 })
